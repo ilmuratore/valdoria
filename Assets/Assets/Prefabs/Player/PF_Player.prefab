@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4503412012400642618}
   - component: {fileID: 7246362287772847009}
-  m_Layer: 31
+  m_Layer: 30
   m_Name: IconaMinimappa
   m_TagString: Untagged
   m_Icon: {fileID: 0}

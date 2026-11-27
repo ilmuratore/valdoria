@@ -37,8 +37,8 @@ TagManager:
   - 
   - 
   - 
-  - 
   - MinimappaIcone
+  - NebbiaMinimappa
   m_SortingLayers:
   - name: Default
     uniqueID: 0
@@ -57,6 +57,9 @@ TagManager:
     locked: 0
   - name: Minimappa
     uniqueID: 3632829167
+    locked: 0
+  - name: NebbiaMinimappa
+    uniqueID: 489069589
     locked: 0
   m_RenderingLayers:
   - Default
