@@ -12,9 +12,11 @@ public class InterazioneQuestNPC : MonoBehaviour
     [Header("Missione offerta")]
     [SerializeField] private Missione missione;
 
+    private static InterazioneQuestNPC npcAttivo;
+
     private void Start()
     {
-        if (indicatoreInterazione != null)
+        if (indicatoreInterazione != null && npcAttivo == null)
             indicatoreInterazione.SetActive(false);
     }
 
@@ -28,8 +30,17 @@ public class InterazioneQuestNPC : MonoBehaviour
 
     private void Update()
     {
-        if (indicatoreInterazione != null)
-            indicatoreInterazione.SetActive(PuoInteragire(giocatore));
+        if (indicatoreInterazione == null) return;
+        bool vicino = PuoInteragire(giocatore);
+        if (vicino)
+        {
+            npcAttivo = this;
+            indicatoreInterazione.SetActive(true);
+        }else if (npcAttivo == this)
+        {
+            npcAttivo = null;
+            indicatoreInterazione.SetActive(false);
+        }
     }
 
     public void Interagisci()
