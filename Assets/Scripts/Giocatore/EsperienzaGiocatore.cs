@@ -36,6 +36,13 @@ public class EsperienzaGiocatore : MonoBehaviour
         ProgressioneModificata?.Invoke();
     }
 
+    public void RipristinaValori(int livello, int esperienza)
+    {
+        Livello = Mathf.Max(1, livello);
+        Esperienza = Mathf.Clamp(esperienza, 0, EsperienzaNecessaria - 1);
+        ProgressioneModificata?.Invoke();
+    }
+
     [ContextMenu("TEST - Aggiungi 40 XP")]
     private void TestEsperienza()
     {

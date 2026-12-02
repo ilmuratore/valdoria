@@ -6,6 +6,8 @@ public class ObiettivoNemicoMissione : MonoBehaviour
 
     private StatistichePersonaggio statistiche;
     private MissioneEliminazione missione;
+    public int IndiceSpawn { get; private set; }
+
     private bool segnalato; 
     
     private void Awake()
@@ -24,7 +26,13 @@ public class ObiettivoNemicoMissione : MonoBehaviour
         statistiche.Morto -= QuandoMuore;    
     }
 
-    public void Inizializza(MissioneEliminazione nuovaMissione) { missione = nuovaMissione; }
+    public void Inizializza(MissioneEliminazione nuovaMissione, int indiceSpawn)
+    { 
+        missione = nuovaMissione;
+        IndiceSpawn = indiceSpawn;
+        segnalato = false;
+
+    }
 
     private void QuandoMuore(Personaggio attaccante)
     {

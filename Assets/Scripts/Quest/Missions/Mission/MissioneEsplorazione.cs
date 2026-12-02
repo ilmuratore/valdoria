@@ -21,6 +21,14 @@ public class MissioneEsplorazione : Missione
         luogoRaggiunto = false;
     }
 
+    public override void Ripristina(DatiMissione dati)
+    {
+        luogoRaggiunto = 
+            (StatoMissione)dati.stato == StatoMissione.DaConsegnare 
+         || (StatoMissione)dati.stato == StatoMissione.Completata;
+        base.Ripristina(dati);
+    }
+
     public void RegistraArrivo(BersaglioGiocatore personaggio)
     {
         if (personaggio != giocatore || luogoRaggiunto || Stato != StatoMissione.InCorso) return;

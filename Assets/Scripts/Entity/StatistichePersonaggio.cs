@@ -57,6 +57,15 @@ public class StatistichePersonaggio : MonoBehaviour, IDanneggiabile, ICurabile
         ValoriModificati?.Invoke();
     }
 
+    public void RipristinaValore(int massima, int attuale, int forzaSalvata, int difesaSalvata)
+    {
+        vitaMassima = Mathf.Max(1, massima);
+        VitaAttuale = Mathf.Clamp(attuale, 1, vitaMassima);
+        forza = Mathf.Max(0, forzaSalvata);
+        difesa = Mathf.Max(0, difesaSalvata);
+        ValoriModificati?.Invoke();
+    }
+
     [ContextMenu("TEST - Subisci 20 danni")]
     private void TestDanno()
     {

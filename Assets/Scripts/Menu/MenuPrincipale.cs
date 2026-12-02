@@ -1,7 +1,7 @@
 using System.Collections;
-using System.Runtime.CompilerServices;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 public class MenuPrincipale : MonoBehaviour
 {
@@ -9,6 +9,9 @@ public class MenuPrincipale : MonoBehaviour
     [SerializeField] private GameObject pannelloPricipale;
     [SerializeField] private GameObject pannelloImpostazioni;
     [SerializeField] private GameObject pannelloCaricamento;
+
+    [Header("Continua")]
+    [SerializeField] private Button pulsanteContinua;
 
     [Header("Scena")]
     [SerializeField] private string nomeScenaGioco = "Scena_Test";
@@ -24,6 +27,8 @@ public class MenuPrincipale : MonoBehaviour
         pannelloPricipale.SetActive(true);
         pannelloCaricamento.SetActive(false);
         pannelloImpostazioni.SetActive(false);
+        pulsanteContinua.gameObject.SetActive(ArchivioSalvataggi.Esiste);
+
     }
 
     public void ApriImpostazioni()
@@ -40,12 +45,25 @@ public class MenuPrincipale : MonoBehaviour
         pannelloImpostazioni.SetActive(false);
         pannelloPricipale.SetActive(true);
     }
+    public void Continua()
+    {
+        if (caricamentoInCorso) return;
+        if (!ArchivioSalvataggi.PreparaCaricamento())
+        {
+            Debug.LogWarning("Nessuna partita valida da caricare.");
+            return;
+        }
+        SuonaClick();
+        GestoreImpostazioni.Istanza?.Salva();
+        StartCoroutine(CaricaGioco());
 
+    }
     public void NuovaPartita()
     {
         if (caricamentoInCorso) return;
         SuonaClick();
         GestoreImpostazioni.Istanza?.Salva();
+        ArchivioSalvataggi.NuovaPartita();
         StartCoroutine(CaricaGioco());
     }
 

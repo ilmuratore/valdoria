@@ -1516,6 +1516,7 @@ MonoBehaviour:
   dialogoDaConsegnare: 'Allora sei andato a controllare ? '
   dialogoCompletata: 'Allora cosa hai scoperto ? '
   giocatore: {fileID: 481000709}
+  idMissione: quest3
   nomeLuogo: Rovine
   areaDestinazione: {fileID: 1655506481}
 --- !u!1 &232299929
@@ -5019,6 +5020,17 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 697978600}
   m_CullTransparentMesh: 1
+--- !u!114 &727336498 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6202577388806175623, guid: cf1d90d20eb4bf64a814248234bd1488, type: 3}
+  m_PrefabInstance: {fileID: 6568170711779860530}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2c87562e18469f0409c0812ec3a14f65, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Giocatore
 --- !u!1 &734010591
 GameObject:
   m_ObjectHideFlags: 0
@@ -5329,6 +5341,7 @@ MonoBehaviour:
   pannelloImpostazioni: {fileID: 349415808}
   HUD: {fileID: 1078634143}
   testoEsito: {fileID: 697978602}
+  salvataggi: {fileID: 1402087135}
   statisticheGiocatore: {fileID: 481000708}
 --- !u!114 &764600089
 MonoBehaviour:
@@ -6302,6 +6315,7 @@ MonoBehaviour:
   dialogoDaConsegnare: "Il sentiero \xE9 ancora sotto occupazione"
   dialogoCompletata: GRazie mille Eroe !
   giocatore: {fileID: 481000709}
+  idMissione: quest2
   prefabNemico: {fileID: 9104969374059578563, guid: 23b463fcc1ecd394cb80c4ae3c4618d5, type: 3}
   puntiGenerazione:
   - {fileID: 457382637}
@@ -15291,6 +15305,7 @@ GameObject:
   - component: {fileID: 973055270}
   - component: {fileID: 973055272}
   - component: {fileID: 973055271}
+  - component: {fileID: 973055273}
   m_Layer: 31
   m_Name: NebbiaMinimappa
   m_TagString: Untagged
@@ -121031,6 +121046,20 @@ Tilemap:
     e31: 0
     e32: 0
     e33: 1
+--- !u!114 &973055273
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 973055269}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2046d08c0eef4ed47a9cba90c2197fe6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SalvataggioNebbia
+  terreno: {fileID: 1330810076}
+  nebbia: {fileID: 973055272}
 --- !u!1 &974185671
 GameObject:
   m_ObjectHideFlags: 0
@@ -122919,6 +122948,7 @@ MonoBehaviour:
   dialogoDaConsegnare: Grazie mille ecco a te la tua ricompensa per averci difeso
   dialogoCompletata: 'Grazie mille Eroe '
   giocatore: {fileID: 481000709}
+  idMissione: quest1
   prefabNemico: {fileID: 9104969374059578563, guid: 23b463fcc1ecd394cb80c4ae3c4618d5, type: 3}
   puntiGenerazione:
   - {fileID: 196093363}
@@ -194371,6 +194401,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1402087134}
+  - component: {fileID: 1402087135}
   m_Layer: 0
   m_Name: SistemaSalvataggio
   m_TagString: Untagged
@@ -194393,6 +194424,21 @@ Transform:
   m_Children: []
   m_Father: {fileID: 933820409}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1402087135
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1402087133}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b41a37bb0e5ec0d45a102f0c62c064dd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SistemaSalvataggio
+  giocatore: {fileID: 727336498}
+  gestoreMissioni: {fileID: 1353864544}
+  nebbia: {fileID: 973055273}
 --- !u!1 &1402739413
 GameObject:
   m_ObjectHideFlags: 0
