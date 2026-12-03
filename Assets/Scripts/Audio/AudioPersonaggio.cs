@@ -1,6 +1,3 @@
-using Unity.VisualScripting;
-using Unity.VisualScripting.Antlr3.Runtime;
-using UnityEditor.Media;
 using UnityEngine;
 
 [RequireComponent(typeof(StatistichePersonaggio))]
